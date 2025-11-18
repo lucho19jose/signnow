@@ -1,0 +1,53 @@
+// App Global CSS
+// --------------------------------------------
+
+// Import Quasar variables
+@import 'quasar/src/css/variables.sass';
+
+// Custom variables
+$primary: #1976D2;
+$secondary: #26A69A;
+$accent: #9C27B0;
+
+// Global styles
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.full-height {
+  height: 100%;
+}
+
+// Utility classes
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
