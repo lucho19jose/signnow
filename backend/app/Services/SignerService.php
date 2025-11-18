@@ -16,15 +16,9 @@ class SignerService
     {
         try {
             $document = $signer->document;
-            $signingUrl = $signer->getSigningUrl();
 
-            // TODO: Send actual email
-            // For now, just log
-            Log::info("Signing invitation sent", [
-                'signer_email' => $signer->email,
-                'document_title' => $document->title,
-                'signing_url' => $signingUrl
-            ]);
+            // Send email
+            Mail::to($signer->email)->send(new \App\Mail\SigningInvitation($signer));
 
             $signer->update([
                 'sent_at' => now()
@@ -33,6 +27,11 @@ class SignerService
             $document->logEvent(DocumentEvent::EVENT_SENT, null, [
                 'signer_email' => $signer->email,
                 'signer_name' => $signer->name
+            ]);
+
+            Log::info("Signing invitation sent", [
+                'signer_email' => $signer->email,
+                'document_title' => $document->title,
             ]);
 
         } catch (\Exception $e) {
@@ -53,11 +52,8 @@ class SignerService
             return;
         }
 
-        // TODO: Send reminder email
-        Log::info("Reminder sent", [
-            'signer_email' => $signer->email,
-            'document_title' => $signer->document->title
-        ]);
+        // Send reminder email
+        Mail::to($signer->email)->send(new \App\Mail\SigningReminder($signer));
 
         $signer->update([
             'reminder_sent_at' => now()
@@ -65,6 +61,11 @@ class SignerService
 
         $signer->document->logEvent(DocumentEvent::EVENT_REMINDER_SENT, null, [
             'signer_email' => $signer->email
+        ]);
+
+        Log::info("Reminder sent", [
+            'signer_email' => $signer->email,
+            'document_title' => $signer->document->title
         ]);
     }
 }

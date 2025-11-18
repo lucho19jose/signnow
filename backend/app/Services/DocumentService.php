@@ -77,7 +77,15 @@ class DocumentService
 
             $document->logEvent(DocumentEvent::EVENT_COMPLETED);
 
-            // TODO: Send completion notifications
+            // Send completion notification to document creator
+            \Illuminate\Support\Facades\Mail::to($document->creator->email)
+                ->send(new \App\Mail\DocumentCompleted($document));
+
+            // Also notify all signers
+            foreach ($document->signers as $signer) {
+                \Illuminate\Support\Facades\Mail::to($signer->email)
+                    ->send(new \App\Mail\DocumentCompleted($document));
+            }
         }
     }
 }
