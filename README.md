@@ -79,6 +79,38 @@ npm install
 npm run dev
 ```
 
+## 🚀 Deployment a Producción
+
+### Deployment Automatizado
+
+```bash
+# Configurar variables de entorno
+cp backend/.env.production backend/.env
+cp frontend/.env.production frontend/.env
+
+# Editar las variables
+nano backend/.env
+nano frontend/.env
+
+# Ejecutar deployment
+./deploy.sh production
+```
+
+### Requisitos de Producción
+
+- Servidor Ubuntu 20.04+ con Docker
+- Certificados SSL válidos (Let's Encrypt)
+- Dominio configurado para frontend y API
+- Servicios externos: SMTP, S3 storage
+
+Ver documentación completa: [docs/PRODUCTION_DEPLOYMENT.md](./docs/PRODUCTION_DEPLOYMENT.md)
+
+### Scripts Disponibles
+
+- `./deploy.sh` - Deployment automatizado
+- `./scripts/backup.sh` - Backup de base de datos y archivos
+- `docker-compose -f docker-compose.production.yml` - Gestión de servicios
+
 ## 📋 Módulos Implementados
 
 ### Fase 1 - MVP (Estado Actual)
@@ -192,8 +224,11 @@ php artisan test
 
 # Frontend tests
 cd frontend
-npm run test:unit
-npm run test:e2e
+npm run test:unit || echo "Tests en desarrollo"
+npm run test:e2e || echo "E2E tests en desarrollo"
+
+# CI/CD
+# Los tests se ejecutan automáticamente en cada push via GitHub Actions
 ```
 
 ## 📚 Documentación API

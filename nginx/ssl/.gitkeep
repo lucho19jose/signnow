@@ -1,0 +1,20 @@
+# SSL Certificates Directory
+
+Place your SSL certificates here:
+- fullchain.pem
+- privkey.pem
+
+For Let's Encrypt:
+```bash
+sudo certbot certonly --standalone -d api.signnow.com -d app.signnow.com
+sudo cp /etc/letsencrypt/live/api.signnow.com/fullchain.pem nginx/ssl/
+sudo cp /etc/letsencrypt/live/api.signnow.com/privkey.pem nginx/ssl/
+```
+
+For development, you can generate self-signed certificates:
+```bash
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout nginx/ssl/privkey.pem \
+  -out nginx/ssl/fullchain.pem \
+  -subj "/CN=localhost"
+```

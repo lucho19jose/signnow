@@ -19,6 +19,8 @@ yarn-error.log
 .env
 .env.local
 .env.*.local
+backend/.env
+frontend/.env
 
 # Build outputs
 dist/
@@ -56,3 +58,13 @@ coverage/
 *.temp
 tmp/
 temp/
+
+# Production
+backups/
+nginx/ssl/*.pem
+nginx/ssl/*.key
+
+# Sensitive data
+*.sql
+*.sql.gz
+*.dump

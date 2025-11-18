@@ -7,12 +7,16 @@ use App\Http\Controllers\Api\SignerController;
 use App\Http\Controllers\Api\SignatureController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\TemplateController;
+use App\Http\Controllers\Api\HealthController;
 
 /*
 |--------------------------------------------------------------------------
 | API Routes
 |--------------------------------------------------------------------------
 */
+
+// Health check endpoint (no prefix, no auth)
+Route::get('/health', [HealthController::class, 'check']);
 
 // Public routes
 Route::prefix('v1')->group(function () {
